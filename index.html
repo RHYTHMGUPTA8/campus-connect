@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusConnect</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f8ff;--card:#fff;--ink:#0b1b3a;--mut:#5b6b8c;--line:#e1e8f5;--pri:#2563eb;--pri2:#0ea5e9;--navy:#0b1b3a;--bad:#dc2626;--warn:#d97706;--ok:#059669;--sh:0 6px 24px rgba(11,27,58,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#081022;--card:#0f1b36;--ink:#e8eefc;--mut:#93a4c8;--line:#1d2c52;--sh:0 6px 24px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#081022;--card:#0f1b36;--ink:#e8eefc;--mut:#93a4c8;--line:#1d2c52;--sh:0 6px 24px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;line-height:1.5}
+a{color:var(--pri);text-decoration:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:6px;padding:12px 20px;background:var(--navy);color:#fff;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+nav .logo{font-weight:800;font-size:19px;margin-right:auto;color:#fff;letter-spacing:-.02em}nav .logo b{color:#60a5fa}
+nav a.l{color:#cbd8f5;padding:7px 12px;border-radius:9px;font-weight:500;font-size:14px}nav a.l:hover,nav a.l.on{background:rgba(255,255,255,.12);color:#fff}
+main{max-width:1150px;margin:0 auto;padding:22px 18px 90px}
+.btn{border:0;border-radius:10px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;background:var(--pri);color:#fff;transition:.15s}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.r{background:var(--bad)}.btn.ok{background:var(--ok)}.btn.s{padding:6px 11px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hero{background:radial-gradient(1200px 400px at 80% -20%,#2563eb 0,transparent 60%),linear-gradient(135deg,#0b1b3a,#13306b);color:#fff;border-radius:22px;padding:46px 28px;margin-bottom:22px}
+.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 8px;letter-spacing:-.03em;line-height:1.1}.hero p{color:#bcd0f7;max-width:560px;margin:0 0 20px}
+.sb{display:flex;gap:8px;max-width:560px}.sb input{flex:1}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:14px Inter,sans-serif}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}.stat b{font-size:28px;display:block;letter-spacing:-.02em}.stat span{color:var(--mut);font-size:13px}
+h2{font-size:21px;margin:28px 0 12px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.list .card{display:flex}.list.grid{grid-template-columns:1fr}.list .bn{width:150px;height:auto;min-height:100%;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh);transition:.2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-4px)}
+.bn{height:100px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:32px;background-size:cover;background-position:center}
+.cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}.cb h3{margin:0;font-size:17px;letter-spacing:-.01em}.m{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(37,99,235,.12);color:var(--pri)}.tag.ok{background:rgba(5,150,105,.14);color:var(--ok)}.tag.w{background:rgba(217,119,6,.15);color:var(--warn)}.tag.b{background:rgba(220,38,38,.13);color:var(--bad)}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.cat{border-radius:16px;padding:18px 14px;color:#fff;font-weight:700;cursor:pointer;transition:.2s}.cat:hover{transform:scale(1.04)}.cat span{display:block;font-size:26px}.cat small{font-weight:500;opacity:.85}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}.bar>*{flex:1;min-width:130px}.bar .btn{flex:none;min-width:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}label{font-size:13px;font-weight:600;display:block;margin-bottom:4px}.err{color:var(--bad);font-size:12px;min-height:16px}
+.alert{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}.alert.h{background:rgba(220,38,38,.1);border:1px solid var(--bad)}.alert.s{background:rgba(217,119,6,.1);border:1px solid var(--warn)}.alert.g{background:rgba(5,150,105,.1);border:1px solid var(--ok)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal div{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:76px;padding:4px;font-size:11px;overflow:hidden}.cal .hd{min-height:0;text-align:center;font-weight:700;background:none;border:0}.cal a{display:block;background:var(--pri);color:#fff;border-radius:5px;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal .td{outline:2px solid var(--pri)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}.tw{overflow-x:auto}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;border:2px dashed var(--line);border-radius:16px}
+#modal{position:fixed;inset:0;background:rgba(5,10,25,.6);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}#modal .box{max-width:400px;width:100%}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:70;display:none;font-size:14px;max-width:90%}
+#cbt{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 8px 24px rgba(37,99,235,.5);z-index:50}
+#cw{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 36px));height:min(480px,65vh);background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);display:none;flex-direction:column;z-index:50;overflow:hidden}
+#cw header{background:var(--navy);color:#fff;padding:12px 14px;font-weight:700}#cm{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.mg{padding:8px 11px;border-radius:12px;max-width:88%;font-size:14px}.mg.b{background:var(--bg);border:1px solid var(--line)}.mg.u{background:var(--pri);color:#fff;align-self:flex-end}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}.chips button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
+#cf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}@media(max-width:760px){.two{grid-template-columns:1fr}.list .card{flex-direction:column}.list .bn{width:auto;height:90px}}
+.bars div{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}.bars i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#2563eb,#0ea5e9)}
+/* ===== Warm, relaxed theme ===== */
+:root{--bg:#FAF7F0;--card:#FFFDF9;--beige:#EDE4D5;--ink:#393630;--mut:#6B645A;--line:#EFE7D9;--pri:#A65D3D;--onpri:#FFFDF9;--terra:#C77D5B;--sage:#A8B5A0;--peach:#EBC6B2;--navy:#393630;--bad:#9A4A2D;--warn:#8A5A3A;--ok:#4F6648;--okbg:#E3E9DE;--okfg:#3D5237;--wbg:#F7E3D6;--wfg:#7A4020;--bbg:#F1DCCF;--bfg:#7A3D22;--sh:0 10px 30px rgba(94,70,42,.09);--serif:"DM Serif Display","Playfair Display",Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a16;--card:#27231e;--beige:#322d26;--ink:#F3ECE0;--mut:#B9AE9C;--line:#38322a;--pri:#D58B69;--onpri:#1d1a16;--bad:#E3A184;--warn:#E0B089;--ok:#B5C7AC;--okbg:#2f382b;--okfg:#C5D5BC;--wbg:#4a3126;--wfg:#F1CDB8;--bbg:#4a3126;--bfg:#F1CDB8;--sh:0 10px 30px rgba(0,0,0,.35)}}
+body{font-family:"DM Sans",Inter,system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3,nav .logo{font-family:var(--serif);font-weight:400}
+h2{font-size:clamp(26px,3.4vw,34px);margin:48px 0 18px;line-height:1.2}
+main{max-width:1180px;padding:34px 24px 110px}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+nav{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:16px 32px;gap:4px}
+body::before{background:var(--bg)}
+nav .logo{color:var(--ink);font-size:26px;letter-spacing:0}nav .logo b{color:var(--terra);font-weight:400}
+nav a.l{color:var(--mut);padding:8px 16px;border-radius:99px;font-size:15px;transition:.2s}
+nav a.l:hover{background:var(--beige);color:var(--ink)}nav a.l.on{color:var(--pri);background:rgba(235,198,178,.4);font-weight:600}
+.btn{background:var(--pri);color:var(--onpri);border-radius:99px;padding:10px 22px;font-family:inherit}
+.btn:hover{filter:brightness(.93);transform:translateY(-1px)}.btn.s{padding:7px 15px}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:inset 0 0 0 1px var(--beige)}.btn.g:hover{background:var(--beige);filter:none}
+.btn.r{background:var(--bfg);color:var(--bbg)}.btn.ok{background:var(--okfg);color:var(--okbg)}
+.hero{position:relative;overflow:hidden;background:var(--beige);color:var(--ink);border-radius:32px;padding:clamp(40px,8vw,84px) clamp(24px,6vw,64px);margin-bottom:36px}
+.hero::before{content:"";position:absolute;right:-60px;top:-70px;width:320px;height:320px;border-radius:50%;background:var(--peach);opacity:.55}
+.hero::after{content:"";position:absolute;right:130px;bottom:-90px;width:210px;height:210px;border-radius:50%;background:var(--sage);opacity:.45}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pri);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(36px,6.4vw,66px);line-height:1.06;max-width:680px;margin:0 0 16px;color:var(--ink)}
+.hero p{color:var(--mut);font-size:18px;max-width:520px;margin:0 0 28px}
+.sb{background:var(--card);border-radius:99px;padding:6px;box-shadow:var(--sh);max-width:580px}.sb input{border:0;background:transparent;padding-left:18px}.sb input:focus{box-shadow:none;background:transparent}
+.stats{gap:16px;margin-bottom:12px}.stat{background:var(--card);border:0;border-radius:20px;padding:22px}.stat b{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--pri);line-height:1.1}
+.grid{gap:24px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}.list.grid{grid-template-columns:1fr}
+.card{background:var(--card);border:0;border-radius:20px;box-shadow:var(--sh);transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(94,70,42,.14)}
+.bn{position:relative;height:170px;font-size:54px;align-items:center;justify-content:center;color:var(--ink);margin:10px 10px 0;border-radius:14px}
+.dt{position:absolute;top:10px;left:10px;background:var(--card);color:var(--pri);border-radius:12px;padding:4px 11px;font:700 11px "DM Sans",sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.06em;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.dt b{display:block;font:400 22px var(--serif);letter-spacing:0}
+.cb{padding:16px 20px 20px;gap:8px}.cb h3{font-size:21px;line-height:1.25}.m{color:var(--mut);font-size:14px}
+.tag{background:var(--beige);color:var(--ink);font-weight:600;font-size:12px;padding:4px 11px;border-radius:99px}
+.tag.ok{background:var(--okbg);color:var(--okfg)}.tag.w{background:var(--wbg);color:var(--wfg)}.tag.b{background:var(--bbg);color:var(--bfg)}
+.tag[data-c=Technical]{background:#A8B5A0;color:#26301F}.tag[data-c=Cultural]{background:#EBC6B2;color:#5E2F18}.tag[data-c=Sports]{background:#C77D5B;color:#2A140A}.tag[data-c=Workshops]{background:#EDE4D5;color:#393630;box-shadow:inset 0 0 0 1px #d9ccb6}.tag[data-c=Hackathons]{background:#B7B98C;color:#2E3014}
+.cat{color:#2b2620;border-radius:22px;padding:22px 18px;box-shadow:var(--sh)}.cat:hover{transform:translateY(-4px)}
+input,select,textarea{background:var(--beige);border:1.5px solid transparent;border-radius:14px;padding:12px 15px;font-family:inherit;color:var(--ink);transition:.2s}
+input:focus,select:focus,textarea:focus{outline:none;background:var(--card);border-color:var(--terra);box-shadow:0 0 0 4px rgba(199,125,91,.18)}
+input[type=checkbox]{padding:0;accent-color:var(--pri)}
+label{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em;margin-bottom:6px}.err{color:var(--bad)}.bar{gap:12px}
+.box{background:var(--card);border:0;border-radius:24px;padding:28px;box-shadow:var(--sh)}.two{gap:28px}
+.alert{border-radius:14px;padding:14px 16px;color:var(--ink)}
+.alert.h{background:var(--wbg);border:0;border-left:4px solid var(--terra)}.alert.s{background:var(--beige);border:0;border-left:4px solid var(--peach)}.alert.g{background:var(--okbg);border:0;border-left:4px solid var(--sage)}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}th,td{padding:12px 10px}
+.cal div{border:0;background:var(--card);border-radius:14px;box-shadow:0 1px 4px rgba(94,70,42,.06)}.cal .hd{background:none;box-shadow:none;color:var(--mut)}.cal a{background:var(--peach);color:#5E2F18;border-radius:6px}.cal .td{outline:2px solid var(--terra)}
+.empty{border:2px dashed var(--beige);border-radius:22px;color:var(--mut)}
+.bars i{background:var(--terra)}
+#modal{background:rgba(57,54,48,.45)}#toast{background:var(--ink);color:var(--bg);border-radius:99px;padding:12px 22px}
+#cbt{background:var(--pri);color:var(--onpri);box-shadow:0 10px 26px rgba(166,93,61,.4);transition:.2s}#cbt:hover{transform:scale(1.06)}
+#cw{background:var(--bg);border:0;border-radius:26px;box-shadow:0 20px 50px rgba(94,70,42,.22)}
+#cw header{background:var(--beige);color:var(--ink);font:400 20px var(--serif);padding:18px 20px}
+#cm{padding:16px;gap:10px}.mg{border-radius:18px;padding:10px 14px;line-height:1.5;font-size:14.5px}
+.mg.b{background:var(--card);border:0;box-shadow:0 1px 6px rgba(94,70,42,.08);border-bottom-left-radius:6px}.mg.u{background:var(--pri);color:var(--onpri);border-bottom-right-radius:6px}
+.chips button{background:var(--beige);border:0;color:var(--ink);font-family:inherit;padding:6px 13px;transition:.2s}.chips button:hover{background:var(--peach);color:#3a2012}
+#cf{border-top:0;padding:12px 14px 14px}#cf input{border-radius:99px}
+@media(max-width:640px){nav{padding:12px 14px}.hero{border-radius:24px}main{padding:22px 16px 110px}.bn{height:150px}.box{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav id="nav"></nav><main id="app"></main>
+<div id="modal"></div><div id="toast"></div>
+<button id="cbt" onclick="toggleChat()" aria-label="Open campus assistant">💬</button>
+<div id="cw"><header>🌿 Campus Buddy</header><div id="cm"></div><div class="chips" id="cc"></div>
+<div id="cf"><input id="ci" placeholder="Ask about events…" onkeydown="if(event.key==='Enter')ask()"><button class="btn" onclick="ask()">Send</button></div></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const TODAY=ds(new Date()),off=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+const tm=t=>{const[a,b]=t.split(":");return +a*60+ +b},ft=t=>{let[h,m]=t.split(":");h=+h;return(h%12||12)+":"+m+(h<12?" AM":" PM")};
+const fd=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+const ICON={Technical:"💻",Cultural:"🎭",Sports:"🏅",Workshops:"🛠️",Hackathons:"⚡",Seminars:"🎤",Competitions:"🏆",Other:"✨"};
+const K="cc_"+TODAY;let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+function seed(){const V=[["Main Auditorium",500],["Seminar Hall A",150],["CS Lab 3",60],["Sports Complex",800],["Open Air Theatre",1000],["Library Hall",100]];
+const E=[["TechFest 2026","Technical",0,"10:00","13:00","Main Auditorium","Tech Society",400,"Flagship tech expo with project demos, robotics and talks from industry guests.",180,"All"],
+["Rhythm Night","Cultural",0,"17:00","20:00","Open Air Theatre","Music Club",800,"Live bands, solo performances and a battle of campus artists.",420,"All"],
+["Inter-Dept Football","Sports",1,"15:00","18:00","Sports Complex","Sports Council",300,"Knockout football tournament across departments.",120,"All"],
+["Build-a-thon 36","Hackathons",2,"09:00","18:00","CS Lab 3","Coding Club",60,"A day-long hackathon on campus sustainability problems.",44,"Engineering"],
+["Intro to Generative AI","Workshops",3,"14:00","16:30","Seminar Hall A","AI Guild",140,"Hands-on workshop: prompts, APIs and building a tiny assistant.",90,"Engineering"],
+["Annual Cultural Fest","Cultural",5,"11:00","21:00","Main Auditorium","Cultural Committee",500,"Dance, drama, fashion show and food stalls.",260,"All"],
+["Startup Pitch Day","Competitions",5,"10:00","14:00","Seminar Hall A","E-Cell",140,"Pitch your idea to alumni founders and win seed grants.",70,"All"],
+["Career Talk: Cloud","Seminars",6,"12:00","13:30","Library Hall","Placement Cell",100,"Alumni from top cloud companies on careers and interview prep.",55,"Final Year"],
+["Quiz League","Competitions",8,"15:00","17:00","Library Hall","Quiz Club",100,"Team quiz on science, tech and pop culture.",30,"All"],
+["Cybersecurity CTF","Hackathons",9,"10:00","17:00","CS Lab 3","Coding Club",60,"Capture-the-flag contest for beginners and pros.",38,"Engineering"],
+["Photography Walk","Other",12,"07:00","09:30","Open Air Theatre","Photo Club",60,"Golden-hour campus photo walk with a pro mentor.",20,"All"],
+["Design Sprint Workshop","Workshops",14,"10:00","15:00","Seminar Hall A","Design Society",80,"Learn rapid prototyping with Figma.",25,"All"],
+["Alumni Meet 2026","Seminars",-3,"16:00","19:00","Main Auditorium","Alumni Cell",400,"Annual alumni meet and networking evening.",310,"All"]];
+const ev=E.map((e,i)=>({id:"e"+(i+1),title:e[0],cat:e[1],date:off(e[2]),start:e[3],end:e[4],venue:e[5],org:e[6],orgId:"o1",contact:"events@campus.edu",cap:e[7],desc:e[8],base:e[9],aud:e[10],banner:"",deadline:off(e[2]),status:"Approved"}));
+ev.push({id:"e90",title:"Robotics Showcase",cat:"Technical",date:off(0),start:"11:00",end:"14:00",venue:"Library Hall",org:"Tech Society",orgId:"o1",contact:"robo@campus.edu",cap:80,desc:"Student robotics demos.",base:0,aud:"All",banner:"",deadline:off(0),status:"Pending"});
+return{venues:V.map((v,i)=>({id:"v"+i,name:v[0],cap:v[1]})),cats:Object.keys(ICON),events:ev,regs:[],me:null,
+users:[{id:"s1",name:"Aarav Sharma",email:"aarav@campus.edu",role:"Student",dept:"CSE"},{id:"s2",name:"Meera Kaur",email:"meera@campus.edu",role:"Student",dept:"ECE"},{id:"o1",name:"Tech Society",email:"tech@campus.edu",role:"Organizer",dept:"CSE"},{id:"a1",name:"Dr. R. Singh",email:"admin@campus.edu",role:"Administrator",dept:"Admin Office"}]}}
+if(!S)S=seed();const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const me=()=>S.users.find(u=>u.id===S.me),role=()=>me()?.role;
+const pub=()=>S.events.filter(e=>e.status==="Approved"&&!e.cancelled);
+const st=e=>{const n=new Date(),a=new Date(e.date+"T"+e.start),b=new Date(e.date+"T"+e.end);return n<a?"Upcoming":n<=b?"Ongoing":"Completed"};
+const rc=e=>e.base+S.regs.filter(r=>r.eid===e.id).length,left=e=>e.cap-rc(e),isReg=e=>S.regs.some(r=>r.eid===e.id&&r.sid===S.me);
+const hue=c=>(S.cats.indexOf(c)*47+215)%360,grad=c=>{const b={Technical:"#A8B5A0",Cultural:"#EBC6B2",Sports:"#C77D5B",Workshops:"#EDE4D5",Hackathons:"#B7B98C"}[c]||["#D9CDB8","#CBD3C2","#F0D8CA"][S.cats.indexOf(c)%3];return `linear-gradient(160deg,${b},${b}d9)`};
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2800)}
+/* ---- clash detection ---- */
+function clashes(x,ignore){const H=[],So=[];if(!x.date||!x.start||!x.end||tm(x.end)<=tm(x.start))return{H,So};
+S.events.forEach(o=>{if(o.id===ignore||o.date!==x.date||o.cancelled||o.status==="Rejected")return;
+if(tm(x.start)<tm(o.end)&&tm(o.start)<tm(x.end)){if(o.venue===x.venue)H.push(o);else So.push({...o,same:o.cat===x.cat||o.aud===x.aud||o.aud==="All"||x.aud==="All"&&o.cat===x.cat})}});return{H,So}}
+function suggest(x,ignore){const d=tm(x.end)-tm(x.start),out=[];for(let s=480;s+d<=1260;s+=30){const t={...x,start:pad(s/60|0)+":"+pad(s%60),end:pad((s+d)/60|0)+":"+pad((s+d)%60)};const c=clashes(t,ignore);if(!c.H.length)out.push({t,n:c.So.length,dist:Math.abs(s-tm(x.start))})}
+return out.sort((a,b)=>a.n-b.n||a.dist-b.dist).slice(0,4)}
+/* ---- shell ---- */
+function navr(){const u=me(),h=location.hash.slice(1)||"home",L=(k,t)=>`<a class="l ${h===k?"on":""}" href="#${k}">${t}</a>`;
+$("#nav").innerHTML=`<a class="logo" href="#home">Campus<b>Connect</b></a>${L("home","Home")}${L("explore","Explore Events")}${L("schedule","Schedule Event")}${u&&u.role!=="Student"?L("dash","Dashboard"):""}${u?L("profile",esc(u.name.split(" ")[0])):""}
+<button class="btn s ${u?"g":""}" onclick="${u?"logout()":"login()"}">${u?"Logout":"Login"}</button>`}
+function login(){const m=$("#modal");m.style.display="flex";m.innerHTML=`<div class="box"><h3 style="margin-top:0">Sign in (demo accounts)</h3><p class="m">Pick a role to explore the platform.</p>${S.users.map(u=>`<button class="btn g" style="width:100%;margin:4px 0;text-align:left" onclick="doLogin('${u.id}')"><b>${esc(u.name)}</b> <span class="m">· ${u.role}</span></button>`).join("")}<button class="btn g s" onclick="$('#modal').style.display='none'">Cancel</button></div>`}
+function doLogin(id){S.me=id;save();$("#modal").style.display="none";toast("Welcome, "+me().name);route()}
+function logout(){S.me=null;save();location.hash="home";route()}
+function card(e){const s=st(e),l=left(e),dl=e.deadline<TODAY||s==="Completed";
+return`<div class="card"><div class="bn" style="background-image:${e.banner?`url(${e.banner})`:grad(e.cat)}">${e.banner?"":ICON[e.cat]||"✨"}<span class="dt"><b>${+e.date.slice(8)}</b>${new Date(e.date+"T00:00").toLocaleDateString("en-IN",{month:"short"})}</span></div><div class="cb">
+<div><span class="tag" data-c="${esc(e.cat)}">${esc(e.cat)}</span> <span class="tag ${s==="Upcoming"?"ok":s==="Ongoing"?"w":"b"}">${s}</span></div><h3>${esc(e.title)}</h3>
+<div class="m">📅 ${fd(e.date)} · ${ft(e.start)}–${ft(e.end)}<br>📍 ${esc(e.venue)} · 👥 ${esc(e.org)}</div>
+<div class="m" style="flex:1">${esc(e.desc).slice(0,90)}${e.desc.length>90?"…":""}</div>
+<div class="m"><b>${Math.max(l,0)}</b> seats left · ${isReg(e)?'<span class="tag ok">Registered ✓</span>':l<=0?'<span class="tag b">Full</span>':dl?'<span class="tag b">Closed</span>':'<span class="tag">Open</span>'}</div>
+<div class="acts"><a class="btn g s" href="#event-${e.id}">View Details</a><button class="btn s" onclick="reg('${e.id}')" ${isReg(e)||l<=0||dl?"disabled":""}>Register Now</button></div></div></div>`}
+function reg(id){if(!me())return login();if(role()!=="Student")return toast("Switch to a Student account to register.");const e=S.events.find(x=>x.id===id);
+if(isReg(e))return toast("Already registered.");if(left(e)<=0)return toast("Event is full.");if(e.deadline<TODAY||st(e)==="Completed")return toast("Registration closed.");
+S.regs.push({id:"r"+Date.now(),sid:S.me,eid:id,date:TODAY});save();toast("Registered for "+e.title+" 🎉");route()}
+function unreg(id){S.regs=S.regs.filter(r=>!(r.eid===id&&r.sid===S.me));save();toast("Registration cancelled");route()}
+/* ---- pages ---- */
+const F={q:"",cat:"",date:"",stat:"Upcoming",sort:"early",view:"grid"};
+function home(){const P=pub(),up=P.filter(e=>st(e)!=="Completed"),wk=up.filter(e=>e.date<=off(7)),td=P.filter(e=>e.date===TODAY),ft2=[...up].sort((a,b)=>rc(b)-rc(a)).slice(0,3);
+return`<div class="hero"><span class="eyebrow">Your campus, together</span><h1>Something exciting is happening on campus.</h1><p>Discover events, meet people, explore interests, and never miss a campus moment.</p>
+<div class="sb"><input id="hq" placeholder="Search by event, organizer or keyword…" onkeydown="if(event.key==='Enter')hs()"><button class="btn" onclick="hs()">Search</button></div></div>
+<div class="stats"><div class="stat"><b>${up.length}</b><span>Upcoming events</span></div><div class="stat"><b>${wk.length}</b><span>Happening this week</span></div><div class="stat"><b>${S.users.filter(u=>u.role==="Student").length*412}</b><span>Registered students</span></div><div class="stat"><b>${new Set(S.events.map(e=>e.org)).size}</b><span>Active clubs & societies</span></div></div>
+<h2>Happening today</h2>${td.length?`<div class="grid">${td.map(card).join("")}</div>`:`<div class="empty">No events today. Check what’s coming up below.</div>`}
+<h2>Featured events</h2><div class="grid">${ft2.map(card).join("")}</div>
+<h2>Browse by category</h2><div class="cats">${S.cats.map(c=>`<div class="cat" style="background:${grad(c)}" onclick="F.cat='${c}';F.stat='';location.hash='explore'"><span>${ICON[c]||"✨"}</span>${esc(c)}<br><small>${P.filter(e=>e.cat===c).length} events</small></div>`).join("")}</div>
+<h2>Next up</h2><div class="grid">${[...up].sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,6).map(card).join("")}</div>`}
+function hs(){F.q=$("#hq").value;F.stat="Upcoming";location.hash="explore"}
+function explore(){return`<h2 style="margin-top:0">Explore Events</h2><div class="bar"><input id="fq" placeholder="Search name or organizer" value="${esc(F.q)}" oninput="F.q=this.value;rr()">
+<select onchange="F.cat=this.value;rr()"><option value="">All categories</option>${S.cats.map(c=>`<option ${F.cat===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
+<input type="date" value="${F.date}" onchange="F.date=this.value;rr()">
+<select onchange="F.stat=this.value;rr()">${["","Upcoming","Ongoing","Completed"].map(s=>`<option value="${s}" ${F.stat===s?"selected":""}>${s||"Any status"}</option>`).join("")}</select>
+<select onchange="F.sort=this.value;rr()"><option value="early">Earliest date</option><option value="late" ${F.sort==="late"?"selected":""}>Latest date</option><option value="pop" ${F.sort==="pop"?"selected":""}>Popularity</option></select>
+<button class="btn g" onclick="F.view='grid';rr()">▦ Grid</button><button class="btn g" onclick="F.view='list';rr()">☰ List</button><button class="btn g" onclick="F.view='cal';rr()">📅 Calendar</button></div><div id="res"></div>`}
+let CM=new Date();
+function rr(){const R=$("#res");if(!R)return;const q=F.q.toLowerCase();
+let L=pub().filter(e=>(!q||(e.title+e.org+e.desc+e.cat).toLowerCase().includes(q))&&(!F.cat||e.cat===F.cat)&&(!F.date||e.date===F.date)&&(!F.stat||st(e)===F.stat));
+L.sort((a,b)=>F.sort==="pop"?rc(b)-rc(a):F.sort==="late"?(b.date+b.start).localeCompare(a.date+a.start):(a.date+a.start).localeCompare(b.date+b.start));
+if(F.view==="cal"){const y=CM.getFullYear(),m=CM.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let c="";for(let i=0;i<f;i++)c+="<div style='opacity:.3'></div>";
+for(let d=1;d<=n;d++){const k=y+"-"+pad(m+1)+"-"+pad(d),ev=L.filter(e=>e.date===k);c+=`<div class="${k===TODAY?"td":""}"><b>${d}</b>${ev.slice(0,2).map(e=>`<a href="#event-${e.id}">${esc(e.title)}</a>`).join("")}${ev.length>2?`<span class="m">+${ev.length-2} more</span>`:""}</div>`}
+R.innerHTML=`<div class="bar"><button class="btn g" onclick="CM=new Date(CM.getFullYear(),CM.getMonth()-1,1);rr()">‹</button><b style="text-align:center">${CM.toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</b><button class="btn g" onclick="CM=new Date(CM.getFullYear(),CM.getMonth()+1,1);rr()">›</button></div><div class="cal">${"SMTWTFS".split("").map(d=>`<div class="hd">${d}</div>`).join("")}${c}</div>`;return}
+R.innerHTML=L.length?`<div class="grid ${F.view==="list"?"list":""}">${L.map(card).join("")}</div>`:`<div class="empty">😕 No events match your filters. Try clearing some.</div>`}
+function detail(id){const e=S.events.find(x=>x.id===id);if(!e||(e.status!=="Approved"&&role()!=="Administrator"&&e.orgId!==S.me))return`<div class="empty">Event not found.</div>`;
+const l=left(e),dl=e.deadline<TODAY||st(e)==="Completed";
+return`<a href="#explore">← Back to events</a><div class="box" style="margin-top:12px;padding:0;overflow:hidden"><div class="bn" style="height:190px;font-size:64px;background-image:${e.banner?`url(${e.banner})`:grad(e.cat)}">${e.banner?"":ICON[e.cat]||""}</div><div style="padding:22px" class="two"><div>
+<span class="tag" data-c="${esc(e.cat)}">${esc(e.cat)}</span> <span class="tag ${e.status==="Approved"?"ok":"w"}">${e.cancelled?"Cancelled":e.status}</span><h1 style="margin:8px 0;letter-spacing:-.02em">${esc(e.title)}</h1><p>${esc(e.desc)}</p><p class="m">Target audience: ${esc(e.aud)}</p></div>
+<div><p>📅 <b>${fd(e.date)}</b><br>⏰ ${ft(e.start)} – ${ft(e.end)}<br>📍 ${esc(e.venue)}<br>👥 ${esc(e.org)}<br>✉️ ${esc(e.contact)}<br>⌛ Register by ${fd(e.deadline)}<br>🎟️ <b>${Math.max(l,0)}</b> of ${e.cap} seats left</p>
+${isReg(e)?`<button class="btn g" onclick="unreg('${e.id}')">Cancel registration</button>`:`<button class="btn" onclick="reg('${e.id}')" ${l<=0||dl||e.status!=="Approved"?"disabled":""}>${l<=0?"Event full":dl?"Registration closed":"Register Now"}</button>`}</div></div></div>`}
+let EDIT=null;
+function schedule(){if(!me())return`<div class="empty"><p>Please log in as an Organizer to schedule events.</p><button class="btn" onclick="login()">Login</button></div>`;
+if(role()==="Student")return`<div class="empty"><p>Only authorized organizers can schedule events. Log in with an Organizer account.</p><button class="btn" onclick="login()">Switch account</button></div>`;
+const e=EDIT?S.events.find(x=>x.id===EDIT):{},v=(k,d="")=>esc(e[k]??d);
+return`<h2 style="margin-top:0">${EDIT?"Edit event":"Schedule your event"}</h2><div class="two"><div class="box"><div class="fg">
+<div><label>Event name *</label><input id="f_title" value="${v("title")}"><div class="err"></div></div>
+<div><label>Category *</label><select id="f_cat">${S.cats.map(c=>`<option ${e.cat===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
+<div><label>Date *</label><input type="date" id="f_date" min="${TODAY}" value="${v("date")}"><div class="err"></div></div>
+<div><label>Venue *</label><select id="f_venue">${S.venues.map(x=>`<option ${e.venue===x.name?"selected":""}>${esc(x.name)}</option>`).join("")}</select></div>
+<div><label>Start time *</label><input type="time" id="f_start" value="${v("start")}"></div><div><label>End time *</label><input type="time" id="f_end" value="${v("end")}"><div class="err"></div></div>
+<div><label>Organizer name *</label><input id="f_org" value="${v("org",me().name)}"></div><div><label>Contact info *</label><input id="f_contact" value="${v("contact",me().email)}"></div>
+<div><label>Max capacity *</label><input type="number" id="f_cap" min="1" value="${v("cap")}"><div class="err"></div></div><div><label>Registration deadline *</label><input type="date" id="f_dead" value="${v("deadline")}"><div class="err"></div></div>
+<div><label>Target audience</label><select id="f_aud">${["All","Engineering","Final Year","First Year","Management"].map(a=>`<option ${e.aud===a?"selected":""}>${a}</option>`).join("")}</select></div>
+<div><label>Banner image (max 300 KB)</label><input type="file" id="f_img" accept="image/*"></div></div>
+<label style="margin-top:12px">Description *</label><textarea id="f_desc" rows="3">${v("desc")}</textarea><div class="err"></div>
+<div id="ack"></div><button class="btn" style="margin-top:12px" onclick="submitEv()">${EDIT?"Save changes":"Submit Event"}</button> ${EDIT?`<button class="btn g" onclick="EDIT=null;location.hash='dash'">Cancel</button>`:""}</div>
+<div><div class="box"><b>Live clash check</b><div id="ck" class="m" style="margin-top:8px">Pick a date, time and venue to check for conflicts.</div></div></div></div>`}
+function form(){const g=i=>$("#"+i)?.value||"";return{title:g("f_title").trim(),cat:g("f_cat"),date:g("f_date"),start:g("f_start"),end:g("f_end"),venue:g("f_venue"),org:g("f_org").trim(),contact:g("f_contact").trim(),cap:+g("f_cap"),deadline:g("f_dead"),aud:g("f_aud"),desc:g("f_desc").trim()}}
+function liveCheck(){const x=form(),box=$("#ck");if(!box)return;if(!x.date||!x.start||!x.end){box.textContent="Pick a date, time and venue to check for conflicts.";return}
+if(tm(x.end)<=tm(x.start)){box.innerHTML=`<div class="alert h">End time must be after start time.</div>`;return}
+const c=clashes(x,EDIT);let h="";
+c.H.forEach(o=>h+=`<div class="alert h"><b>⛔ Hard conflict!</b> ${esc(o.title)} already uses ${esc(o.venue)} on ${fd(o.date)}, ${ft(o.start)}–${ft(o.end)}${o.status==="Pending"?" (pending approval)":""}.</div>`);
+c.So.forEach(o=>h+=`<div class="alert s"><b>⚠️ Soft conflict:</b> ${esc(o.title)} (${esc(o.cat)}) runs ${ft(o.start)}–${ft(o.end)} at ${esc(o.venue)}.${o.same?" Likely to share the same audience.":" Different audience, low risk."}</div>`);
+if(!h)h=`<div class="alert g">✅ No conflicts. This slot is free.</div>`;
+else{const s=suggest(x,EDIT);h+=`<b>Suggested slots</b><div class="acts">${s.map(a=>`<button class="btn g s" onclick="pick('${a.t.start}','${a.t.end}')">${ft(a.t.start)}–${ft(a.t.end)}${a.n?` (${a.n} soft)`:" ✓ clear"}</button>`).join("")||"<span class='m'>No free slot that day at this venue; try another date.</span>"}</div>`}
+box.innerHTML=h;$("#ack").innerHTML=c.H.length?`<label style="font-weight:500;margin-top:10px"><input type="checkbox" id="fa" style="width:auto"> I understand there’s a venue clash and want to submit anyway for admin review.</label>`:""}
+function pick(a,b){$("#f_start").value=a;$("#f_end").value=b;liveCheck()}
+function submitEv(){const x=form(),er=[];const m=(i,t)=>{const el=$("#"+i)?.parentNode.querySelector(".err");if(el)el.textContent=t||"";if(t)er.push(t)};
+m("f_title",x.title?"":"Event name is required");m("f_date",x.date?(x.date<TODAY?"Date can’t be in the past":""):"Date is required");m("f_end",x.start&&x.end&&tm(x.end)>tm(x.start)?"":"Valid start and end time required");
+const vc=S.venues.find(v=>v.name===x.venue).cap;m("f_cap",x.cap>0&&x.cap<=vc?"":`Capacity must be 1–${vc} for this venue`);m("f_dead",x.deadline&&x.deadline<=x.date?"":"Deadline must be on or before the event date");m("f_desc",x.desc?"":"Description is required");
+if(!x.org||!x.contact)er.push("x");if(er.length)return toast("Please fix the highlighted fields.");
+const c=clashes(x,EDIT);if(c.H.length&&!$("#fa")?.checked)return toast("Tick the acknowledgement or choose another slot.");
+const fin=b=>{if(EDIT){Object.assign(S.events.find(e=>e.id===EDIT),x,b?{banner:b}:{},{status:role()==="Administrator"?"Approved":"Pending"});EDIT=null}
+else S.events.push({id:"e"+Date.now(),...x,base:0,banner:b||"",orgId:S.me,status:role()==="Administrator"?"Approved":"Pending",createdAt:TODAY});save();toast("Submitted! Awaiting admin approval.");location.hash="dash"};
+const f=$("#f_img").files[0];if(f){if(f.size>3e5)return toast("Image too large (max 300 KB).");const r=new FileReader();r.onload=()=>fin(r.result);r.readAsDataURL(f)}else fin("")}
+function dash(){const u=me();if(!u||u.role==="Student")return`<div class="empty">Organizer or administrator access required.</div>`;
+if(u.role==="Organizer"){const mine=S.events.filter(e=>e.orgId===S.me);return`<h2 style="margin-top:0">My events</h2><div class="box tw"><table><tr><th>Event</th><th>When</th><th>Status</th><th>Registrations</th><th></th></tr>${mine.map(e=>`<tr><td><a href="#event-${e.id}">${esc(e.title)}</a></td><td>${fd(e.date)} ${ft(e.start)}</td><td><span class="tag ${e.cancelled?"b":e.status==="Approved"?"ok":"w"}">${e.cancelled?"Cancelled":e.status}</span></td><td>${rc(e)}/${e.cap}</td><td>${e.cancelled?"":`<button class="btn g s" onclick="EDIT='${e.id}';location.hash='schedule'">Edit</button> <button class="btn r s" onclick="cancelEv('${e.id}')">Cancel</button>`}</td></tr>`).join("")}</table></div><p><a class="btn" href="#schedule" onclick="EDIT=null">+ New event</a></p>`}
+const pend=S.events.filter(e=>e.status==="Pending"&&!e.cancelled),all=S.events.filter(e=>e.status==="Approved"),cl=[];
+for(let i=0;i<S.events.length;i++)for(let j=i+1;j<S.events.length;j++){const a=S.events[i],b=S.events[j];if(a.date===b.date&&a.status!=="Rejected"&&b.status!=="Rejected"&&!a.cancelled&&!b.cancelled&&tm(a.start)<tm(b.end)&&tm(b.start)<tm(a.end))cl.push([a,b])}
+const byC=S.cats.map(c=>[c,all.filter(e=>e.cat===c).reduce((s,e)=>s+rc(e),0)]),mx=Math.max(1,...byC.map(x=>x[1]));
+return`<h2 style="margin-top:0">Admin dashboard</h2><div class="stats"><div class="stat"><b>${pend.length}</b><span>Pending approval</span></div><div class="stat"><b>${all.length}</b><span>Approved events</span></div><div class="stat"><b>${cl.length}</b><span>Overlapping pairs</span></div><div class="stat"><b>${S.users.length}</b><span>Users</span></div></div>
+<h2>Pending approvals</h2>${pend.length?pend.map(e=>{const c=clashes(e,e.id);return`<div class="box" style="margin-bottom:10px"><b>${esc(e.title)}</b> <span class="tag">${esc(e.cat)}</span><div class="m">${fd(e.date)} ${ft(e.start)}–${ft(e.end)} · ${esc(e.venue)} · ${esc(e.org)}</div>${c.H.map(o=>`<div class="alert h">Hard clash with ${esc(o.title)}</div>`).join("")}${c.So.map(o=>`<div class="alert s">Soft clash with ${esc(o.title)} (${esc(o.venue)})</div>`).join("")}<div class="acts"><button class="btn ok s" onclick="setSt('${e.id}','Approved')">Approve</button><button class="btn r s" onclick="setSt('${e.id}','Rejected')">Reject</button></div></div>`}).join(""):`<div class="empty">All caught up 🎉</div>`}
+<h2>Scheduling conflicts</h2>${cl.length?`<div class="box">${cl.map(([a,b])=>`<div class="m" style="margin:6px 0"><span class="tag ${a.venue===b.venue?"b":"w"}">${a.venue===b.venue?"Hard":"Soft"}</span> <b>${esc(a.title)}</b> vs <b>${esc(b.title)}</b> · ${fd(a.date)}</div>`).join("")}</div>`:`<div class="empty">No overlaps.</div>`}
+<div class="two"><div><h2>Registrations by category</h2><div class="box bars">${byC.map(([c,n])=>`<div><span style="width:100px">${esc(c)}</span><i style="width:${n/mx*60}%"></i>${n}</div>`).join("")}</div></div>
+<div><h2>Categories</h2><div class="box">${S.cats.map(c=>`<span class="tag" style="margin:2px">${esc(c)}</span>`).join("")}<div class="bar" style="margin:12px 0 0"><input id="nc" placeholder="New category"><button class="btn s" onclick="addCat()">Add</button></div></div></div></div>
+<h2>Users</h2><div class="box tw"><table><tr><th>Name</th><th>Email</th><th>Dept</th><th>Role</th></tr>${S.users.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.dept)}</td><td><select onchange="chRole('${x.id}',this.value)">${["Student","Organizer","Administrator"].map(r=>`<option ${x.role===r?"selected":""}>${r}</option>`).join("")}</select></td></tr>`).join("")}</table></div>`}
+const setSt=(id,s)=>{S.events.find(e=>e.id===id).status=s;save();toast("Event "+s.toLowerCase());route()},cancelEv=id=>{S.events.find(e=>e.id===id).cancelled=true;save();toast("Event cancelled");route()},
+chRole=(id,r)=>{S.users.find(u=>u.id===id).role=r;save();toast("Role updated")},addCat=()=>{const v=$("#nc").value.trim();if(v&&!S.cats.includes(v)){S.cats.push(v);save();route()}};
+function profile(){const u=me();if(!u)return`<div class="empty"><button class="btn" onclick="login()">Login to view profile</button></div>`;
+const my=S.regs.filter(r=>r.sid===S.me).map(r=>S.events.find(e=>e.id===r.eid)).filter(Boolean);
+return`<h2 style="margin-top:0">${esc(u.name)} <span class="tag">${u.role}</span></h2><p class="m">${esc(u.email)} · ${esc(u.dept)}</p><h2>My registered events</h2>${my.length?`<div class="grid">${my.map(card).join("")}</div>`:`<div class="empty">You haven’t registered for anything yet. <a href="#explore">Explore events</a></div>`}`}
+function route(){const h=location.hash.slice(1)||"home";navr();const A=$("#app");
+const p=h.startsWith("event-")?detail(h.slice(6)):({home,explore,schedule,dash,profile}[h]||home)();A.innerHTML=p;window.scrollTo(0,0);
+if(h==="explore")rr();if(h==="schedule"){["f_date","f_start","f_end","f_venue","f_cat","f_aud"].forEach(i=>$("#"+i)?.addEventListener("input",liveCheck));liveCheck()}if(h!=="schedule")EDIT=h==="dash"?EDIT:null}
+window.onhashchange=route;
+/* ---- chatbot (rule-based, DB-driven; swap bot() for a Gemini call later) ---- */
+function toggleChat(){const w=$("#cw");w.style.display=w.style.display==="flex"?"none":"flex";if(!$("#cm").children.length){say("Hey there! 👋 I’m your campus buddy. Ask me what’s on, where it is, or how to host your own event.","b");
+$("#cc").innerHTML=["What’s happening today?","Next hackathon","Events this weekend","How do I register?"].map(q=>`<button onclick="ask('${q}')">${q}</button>`).join("")}}
+function say(t,c){const m=document.createElement("div");m.className="mg "+c;m.innerHTML=t;$("#cm").appendChild(m);$("#cm").scrollTop=1e9}
+function ask(q){q=q||$("#ci").value.trim();if(!q)return;$("#ci").value="";say(esc(q),"u");say(bot(q),"b")}
+function bot(raw){const q=raw.toLowerCase(),up=pub().filter(e=>st(e)!=="Completed").sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+const L=(a,t)=>a.length?t+"<br>"+a.slice(0,5).map(e=>`• <a href="#event-${e.id}">${esc(e.title)}</a><br><span class="m">${fd(e.date)}, ${ft(e.start)} · ${esc(e.venue)}</span>`).join("<br>"):"I couldn’t find any matching events in the database.";
+const t=pub().find(e=>q.includes(e.title.toLowerCase())||q.includes(e.title.toLowerCase().split(" ")[0])&&e.title.split(" ")[0].length>4);
+if(t&&/(where|when|what|venue|time|about)/.test(q))return`<a href="#event-${t.id}">${esc(t.title)}</a> is on ${fd(t.date)}, ${ft(t.start)}–${ft(t.end)} at ${esc(t.venue)}.`;
+if(/regist|sign ?up|join/.test(q))return"Open an event, press <b>Register Now</b> (students only, log in first). Seats update instantly and you’ll find it in your profile.";
+if(/organi[sz]e|schedule|host|create/.test(q))return"Log in as an Organizer and open <a href='#schedule'>Schedule Event</a>. The form checks for clashes live; an admin approves it before it goes public.";
+if(/today/.test(q))return L(up.filter(e=>e.date===TODAY),"Today on campus:");if(/tomorrow/.test(q))return L(up.filter(e=>e.date===off(1)),"Tomorrow:");
+if(/weekend/.test(q)){const d=new Date(),n=(6-d.getDay()+7)%7,sat=d.getDay()===0?off(-1):off(n),sun=d.getDay()===0?TODAY:off(n+1);return L(up.filter(e=>e.date===sat||e.date===sun),"This weekend:")}
+const c=S.cats.find(c=>q.includes(c.toLowerCase().replace(/s$/,"")));if(c)return L(up.filter(e=>e.cat===c),(/next/.test(q)?"Next ":"Upcoming ")+c.toLowerCase()+" events:").replace(/(Next|Upcoming) .* events:/,m=>/next/i.test(m)?m:m);
+if(/upcoming|events|what.*on|next/.test(q))return L(up,"Upcoming events:");
+return"Sorry, I only know what’s in the event database. Try asking about today, this weekend, a category, or a specific event name."}
+route();
+</script></body></html>
